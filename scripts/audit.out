@@ -1,0 +1,14 @@
+{
+  "status": "all assertions passed",
+  "literal_product_pairs": 324,
+  "literal_punctured_product_checks": 324,
+  "marginal_dimensions_2_and_2_spectrum": [
+    2,
+    3,
+    4
+  ],
+  "projection_before_intersection_regression": 2,
+  "simultaneous_output_variation_singleton": 1,
+  "empty_domain_product": 0,
+  "method": "literal coordinate-subset, label-pair, and binary-choice enumeration; no explore.py imports"
+}

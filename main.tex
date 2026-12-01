@@ -1,0 +1,585 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx,booktabs,array,caption,placeins,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\textfloatsep}{17pt plus 2pt minus 2pt}
+\setlength{\floatsep}{15pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Natarajan dimension of products via one-point fibers},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Exact product formula and attainable spectrum for Natarajan dimension}
+}
+
+\newcommand{\Ndim}{d_{\mathrm{N}}}
+\newcommand{\adim}{a}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{Natarajan dimension of products via one-point fibers}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{68Q32, 05D05}
+\keywords{Natarajan dimension, VC dimension, direct sums, product concept classes, punctured fibers}
+
+\begin{document}
+
+\begin{abstract}
+Let $F$ and $G$ be nonempty classes of total functions on nonempty domains with finite Natarajan dimensions $d$ and $e$, and let $F \otimes G$ be the class of product maps taking $(x,w)$ to $(f(x),g(w))$.
+Hanneke, Moran, and Waknine proved that the Natarajan dimension of the product lies between $d+e-2$ and $d+e$.
+We determine the exact value of this product dimension in terms of a single one-point fiber parameter: for any class $H$, let $a(H)$ be the largest Natarajan dimension attained on the complement of one input after fixing its label.
+We prove that the Natarajan dimension of the product equals the maximum of $d$, $e$, and $a(F)+a(G)$.
+For any class of positive finite dimension $d$, the parameter $a(H)$ equals either $d-1$ or $d$, so the attainable product dimensions for fixed marginals $d$ and $e$ are precisely the integers from the maximum of $d$, $e$, and $d+e-2$ up to $d+e$, all realized by binary classes on finite domains.
+Moreover, the fiber parameter is strictly additive on products, yielding an exact formula for every finite product of classes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The Vapnik--Chervonenkis (VC) dimension~\cite{VC1971} governs uniform convergence and probably approximately correct (PAC) learnability for binary concept classes.
+To extend this combinatorial theory to multiclass prediction, Natarajan~\cite{Natarajan1989} introduced the Natarajan dimension $\Ndim(H)$ of a class $H \subseteq Y^X$ of functions from a domain $X$ into an arbitrary label space $Y$.
+Ben-David, Cesa-Bianchi, Haussler, and Long~\cite{BDCH1995} showed that finite Natarajan dimension characterizes PAC learnability whenever the label space is finite, while Brukhim, Carmon, Dinur, Moran, and Yehudayoff~\cite{BCDMY2022} later showed that infinite label spaces require the Daniely--Shalev-Shwartz dimension instead.
+
+A basic structural question in learning theory is how combinatorial dimensions behave under direct sums (Cartesian products) of independent learning problems.
+Given two nonempty classes of total functions $F \subseteq Y^X$ and $G \subseteq Z^W$ on nonempty domains $X$ and $W$, their product class is
+\[
+F \otimes G = \{(x,w) \mapsto (f(x),g(w)) : f \in F,\ g \in G\} \subseteq (Y \times Z)^{X \times W}.
+\]
+Even when $F$ and $G$ are binary classes (so $\Ndim(F)$ and $\Ndim(G)$ are ordinary VC dimensions), the product $F \otimes G$ takes values in $\{0,1\}^2$, making the Natarajan dimension the natural measure of its complexity.
+Hanneke, Moran, and Waknine~\cite{HMW2024} (Proposition~1, page~4) and~\cite{HMW2026} (Section~6.2, Proposition~38) established the two-sided universal bound
+\begin{equation}\label{eq:prior}
+\Ndim(F) + \Ndim(G) - 2 \le \Ndim(F \otimes G) \le \Ndim(F) + \Ndim(G),
+\end{equation}
+and asked in Open Question~6 of~\cite{HMW2024} (and Open Question~7 of~\cite{HMW2026}) how combinatorial dimensions behave under products.
+Both inequalities in~\eqref{eq:prior}, together with the cross-shaped lower-bound mechanism and the projection of varying output coordinates, are due to Hanneke, Moran, and Waknine~\cite{HMW2024,HMW2026}.
+
+What was left open by~\eqref{eq:prior} is twofold: first, which property of $F$ and $G$ pins down the exact value of $\Ndim(F \otimes G)$ inside the two-unit window~\eqref{eq:prior}; and second, whether the deficit of $2$ in the lower bound is genuinely attainable or merely an artifact of the proof.
+We resolve both questions completely for arbitrary nonempty classes of total functions on nonempty domains.
+
+To state our results, fix a nonempty class $H \subseteq Y^X$ on a nonempty domain $X$.
+For each $x \in X$ and each realized label $y \in \{h(x) : h \in H\}$, consider the punctured one-point fiber
+\[
+H_{x=y}^{-x} = \{h|_{X \setminus \{x\}} : h \in H,\ h(x) = y\}
+\]
+and define the one-point fiber parameter
+\begin{equation}\label{eq:anchor}
+a(H) = \sup_{x \in X}\ \sup_{y \in \{h(x) : h \in H\}} \Ndim\!\bigl(H_{x=y}^{-x}\bigr).
+\end{equation}
+When $\Ndim(H) = d$ is finite, Lemma~\ref{lem:anchor} shows that $a(H) = 0$ if $d = 0$, and $a(H) \in \{d-1, d\}$ if $d \ge 1$.
+Our first main theorem shows that $a(F)$ and $a(G)$ determine the exact product dimension.
+
+\begin{theorem}[Exact product formula]\label{thm:exact}
+Let $F \subseteq Y^X$ and $G \subseteq Z^W$ be nonempty classes of total functions on nonempty domains $X$ and $W$ with finite Natarajan dimensions $d = \Ndim(F)$ and $e = \Ndim(G)$. Then
+\begin{equation}\label{eq:exact}
+\Ndim(F \otimes G) = \max\bigl\{d,\, e,\, a(F) + a(G)\bigr\}.
+\end{equation}
+\end{theorem}
+
+Intuitively, why does a deficit of up to two arise, and why is it governed precisely by one-point fibers?
+Any Natarajan-shattered set $S \subseteq X \times W$ for $F \otimes G$ that is not carried entirely by a single factor must contain at least one point where the first output label stays constant across the two witness choices, and at least one point where the second output label stays constant.
+In Section~\ref{sec:prelim}, we prove that any point of $S$ where the first output varies cannot share its $X$-coordinate with any other point of $S$.
+Consequently, an inactive point in the first coordinate acts as an anchor outside all active $X$-coordinates: fixing its label restricts $F$ to a punctured one-point fiber, which can shatter at most $a(F)$ points instead of $d$.
+The symmetric restriction caps the active $W$-coordinates at $a(G)$, giving $|S| \le a(F) + a(G)$.
+Conversely, picking anchors attaining $a(F)$ and $a(G)$ builds two disjoint orthogonal arms of sizes $a(F)$ and $a(G)$ that realize all $2^{a(F)+a(G)}$ label patterns independently.
+
+Writing the fiber deficit $\delta(H) = \Ndim(H) - a(H) \in \{0,1\}$ for positive finite dimension, Theorem~\ref{thm:exact} becomes
+\[
+\Ndim(F \otimes G) = \max\{d,\, e,\, d + e - \delta(F) - \delta(G)\}.
+\]
+In particular, when $d, e \ge 2$, the product dimension equals $d + e - \delta(F) - \delta(G)$, and additivity holds if and only if $a(F) = d$ and $a(G) = e$.
+A second consequence is that the entire interval allowed by~\eqref{eq:prior} is sharp.
+
+\begin{theorem}[Attainable spectrum]\label{thm:spectrum}
+Let $d, e \ge 0$ be integers.
+As $F$ and $G$ range over nonempty classes of total functions on nonempty domains with $\Ndim(F) = d$ and $\Ndim(G) = e$, the set of attainable values of $\Ndim(F \otimes G)$ is precisely
+\[
+\bigl\{\max\{d, e, d+e-2\},\, \max\{d, e, d+e-2\} + 1,\, \dots,\, d+e\bigr\}.
+\]
+Every value in this set is attained by binary classes on finite domains.
+\end{theorem}
+
+As a concrete example, let $C_2 = \{0,1\}^{\{1,2\}}$ be the full binary cube on two points, and let $C_2^+$ extend every function in $C_2$ by the constant value $0$ on one extra input $*$.
+Both classes have dimension $2$, whereas $a(C_2) = 1$ and $a(C_2^+) = 2$.
+Theorem~\ref{thm:exact} gives
+\[
+\Ndim(C_2 \otimes C_2) = 2, \qquad
+\Ndim(C_2 \otimes C_2^+) = 3, \qquad
+\Ndim(C_2^+ \otimes C_2^+) = 4.
+\]
+Hence the marginal dimensions alone do not determine $\Ndim(F \otimes G)$, and the two-unit gap in~\eqref{eq:prior} cannot be narrowed whenever $d, e \ge 2$.
+Finally, the one-point fiber parameter itself is strictly additive under products, which extends Theorem~\ref{thm:exact} to any finite number of factors.
+
+\begin{proposition}[Additivity of the fiber parameter]\label{prop:anchorproduct}
+Under the hypotheses of Theorem~\ref{thm:exact},
+\[
+a(F \otimes G) = a(F) + a(G).
+\]
+\end{proposition}
+
+\begin{corollary}[Finite products and tensor powers]\label{cor:many}
+Let $H_1, \dots, H_r$ ($r \ge 1$) be nonempty classes of total functions on nonempty domains with finite Natarajan dimensions. Then
+\[
+\Ndim\!\left(\bigotimes_{i=1}^r H_i\right)
+= \max\left\{\max_{1 \le i \le r} \Ndim(H_i),\ \sum_{i=1}^r a(H_i)\right\},
+\qquad
+a\!\left(\bigotimes_{i=1}^r H_i\right) = \sum_{i=1}^r a(H_i).
+\]
+In particular, if $\Ndim(H) = d < \infty$, then $\Ndim(H^{\otimes r}) = \max\{d,\, r\, a(H)\}$.
+\end{corollary}
+
+The rest of the paper is organized as follows.
+Section~\ref{sec:prelim} records the definitions, proves the basic bounds on $a(H)$, and establishes the coordinate-uniqueness lemma for product witnesses.
+Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}, Proposition~\ref{prop:anchorproduct}, and Corollary~\ref{cor:many}.
+Section~\ref{sec:spectrum} proves Theorem~\ref{thm:spectrum}, gives the binary cube witnesses and a non-constant example with $a(H) = \Ndim(H)$, and displays the resulting spectra.
+Section~\ref{sec:comp} summarizes exact finite-table computations supporting the formulas across binary, ternary, and quaternary classes.
+Section~\ref{sec:open} addresses infinite-dimensional and empty-domain boundary cases together with remaining open questions.
+Appendix~\ref{app:symbols} collects the notation used throughout the paper.
+
+\section{One-point fibers and witness structure}\label{sec:prelim}
+
+This section sets up the notation for Natarajan shattering and punctured one-point fibers, proves that $a(H) \in \{d-1, d\}$ for positive finite dimension $d$, and derives the coordinate-uniqueness constraint forced on any shattered set of a product class.
+Throughout, all domains and concept classes are nonempty and consist of total functions, unless a boundary remark explicitly examines empty domains; label spaces are arbitrary.
+
+\begin{definition}[Natarajan dimension and punctured fibers]\label{def:ndim}
+A finite subset $S \subseteq X$ is \emph{Natarajan shattered} by $H \subseteq Y^X$ if there exist two distinct labels $\ell_x^0 \ne \ell_x^1$ in $Y$ for each $x \in S$ such that, for every sign pattern $\varepsilon \in \{0,1\}^S$, some $h \in H$ satisfies $h(x) = \ell_x^{\varepsilon_x}$ for all $x \in S$.
+The \emph{Natarajan dimension} $\Ndim(H)$ is the supremum of $|S|$ over all finite subsets $S \subseteq X$ shattered by $H$.
+By convention, a nonempty class on the empty domain has Natarajan dimension $0$.
+For $x \in X$ and $y \in \{h(x) : h \in H\}$, the \emph{punctured one-point fiber} is
+\[
+H_{x=y}^{-x} = \{h|_{X \setminus \{x\}} : h \in H,\ h(x) = y\},
+\]
+and the \emph{one-point fiber parameter} $a(H)$ is defined by~\eqref{eq:anchor}.
+\end{definition}
+
+When $\Ndim(H)$ is finite, the suprema in~\eqref{eq:anchor} are attained maxima because they range over a nonempty set of integers bounded above by $\Ndim(H)$.
+Deleting $x$ from the domain of $H_{x=y}^{-x}$ does not change its Natarajan dimension (a constant coordinate cannot belong to any shattered set), but keeping track of the complement $X \setminus \{x\}$ makes the disjointness of product arms transparent.
+
+\begin{lemma}\label{lem:anchor}
+Let $H \subseteq Y^X$ be a nonempty class of total functions on a nonempty domain $X$ with $\Ndim(H) = d < \infty$. Then
+\[
+\max\{0,\, d - 1\} \le a(H) \le d.
+\]
+In particular, $a(H) = 0$ when $d = 0$, and $a(H) \in \{d-1, d\}$ when $d \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Every set $S \subseteq X \setminus \{x\}$ shattered by a punctured fiber $H_{x=y}^{-x}$ is shattered by $H$ using the same witness labels, so $a(H) \le d$.
+Because $X$ and $H$ are nonempty, at least one pair $(x, y)$ with $y = h(x)$ exists, and the corresponding nonempty fiber has nonnegative dimension, giving $a(H) \ge 0$.
+If $d \ge 1$, choose a shattered set $A \subseteq X$ of size $d$, fix a point $x \in A$, and let $y = \ell_x^0$ be one of its two witness labels.
+Every binary pattern on $A \setminus \{x\}$ extends to a pattern on $A$ with bit $0$ at $x$ and is therefore realized by some $h \in H$ satisfying $h(x) = y$.
+Hence $H_{x=y}^{-x}$ shatters $A \setminus \{x\}$, which has cardinality $d - 1$, proving $a(H) \ge d - 1$.
+\end{proof}
+
+We now turn to the structure of a finite shattered witness for a product class $F \otimes G \subseteq (Y \times Z)^{X \times W}$.
+Suppose $S = \{(x_i, w_i) : 1 \le i \le m\} \subseteq X \times W$ is Natarajan shattered by $F \otimes G$, with distinct pairs of witness labels
+\[
+(\alpha_i^0, \beta_i^0) \ne (\alpha_i^1, \beta_i^1) \qquad (1 \le i \le m).
+\]
+The $m$ pairs $(x_i, w_i)$ are distinct, though individual coordinates $x_i$ or $w_i$ may repeat across different indices.
+Define the active index sets for the two factors by
+\[
+I_F = \{i \in \{1,\dots,m\} : \alpha_i^0 \ne \alpha_i^1\}, \qquad
+I_G = \{i \in \{1,\dots,m\} : \beta_i^0 \ne \beta_i^1\}.
+\]
+Every index $i$ belongs to $I_F \cup I_G$, and an index is allowed to lie in $I_F \cap I_G$ (meaning both output coordinates vary simultaneously at $(x_i, w_i)$).
+
+\begin{lemma}[Uniqueness of active coordinates]\label{lem:unique}
+Let $S = \{(x_i, w_i) : 1 \le i \le m\}$ be Natarajan shattered by $F \otimes G$ with active index sets $I_F$ and $I_G$.
+\begin{enumerate}
+\item If $i \in I_F$, then $x_i \ne x_j$ for every $j \ne i$.
+\item If $i \in I_G$, then $w_i \ne w_j$ for every $j \ne i$.
+\item The class $F$ shatters $\{x_i : i \in I_F\}$ and the class $G$ shatters $\{w_i : i \in I_G\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $i \in I_F$ and $x_i = x_j$ for some $j \ne i$.
+Fix any sign pattern $\varepsilon \in \{0,1\}^m$, and let $\varepsilon'$ agree with $\varepsilon$ on all indices except $i$, where $\varepsilon'_i = 1 - \varepsilon_i$.
+Choose $(f, g)$ and $(f', g')$ in $F \times G$ realizing $\varepsilon$ and $\varepsilon'$ on $S$.
+Since $x_i = x_j$, evaluating $f$ gives $\alpha_i^{\varepsilon_i} = f(x_i) = f(x_j) = \alpha_j^{\varepsilon_j}$, while evaluating $f'$ gives $\alpha_i^{1-\varepsilon_i} = f'(x_i) = f'(x_j) = \alpha_j^{\varepsilon'_j} = \alpha_j^{\varepsilon_j}$.
+Thus $\alpha_i^0 = \alpha_i^1$, contradicting $i \in I_F$.
+This proves~(1), and interchanging the factors proves~(2).
+
+By~(1), the projected points $\{x_i : i \in I_F\}$ are pairwise distinct, and each has two distinct witness labels $\alpha_i^0 \ne \alpha_i^1$.
+Every binary pattern on $I_F$ extends arbitrarily to $\{1,\dots,m\}$ and is realized by some $(f, g) \in F \times G$, whose first component $f \in F$ realizes the pattern on $\{x_i : i \in I_F\}$.
+Hence $F$ shatters $\{x_i : i \in I_F\}$, and symmetrically $G$ shatters $\{w_i : i \in I_G\}$.
+\end{proof}
+
+\begin{remark}[Bipartite star geometry]\label{rem:stars}
+Viewing $S$ as the edge set of a bipartite graph between its $X$-projection and its $W$-projection, Lemma~\ref{lem:unique} says that an edge can belong to $I_F$ only if its $X$-endpoint has degree $1$, and to $I_G$ only if its $W$-endpoint has degree $1$.
+Because $I_F \cup I_G = \{1,\dots,m\}$, every edge has at least one endpoint of degree $1$, so every connected component of $S$ is a star.
+The proofs below work directly from Lemma~\ref{lem:unique} without needing additional graph notation.
+\end{remark}
+
+Lemma~\ref{lem:unique} immediately recovers the elementary subadditivity and marginal lower bounds.
+
+\begin{corollary}\label{cor:subadd}
+Let $F$ and $G$ be nonempty classes on nonempty domains with finite dimensions $d = \Ndim(F)$ and $e = \Ndim(G)$.
+Then every finite shattered set $S$ for $F \otimes G$ has $|S| \le d + e$, and
+\[
+\max\{d, e\} \le \Ndim(F \otimes G) \le d + e.
+\]
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:unique} yields $|I_F| \le d$ and $|I_G| \le e$, whence $|S| = |I_F \cup I_G| \le |I_F| + |I_G| \le d + e$.
+For the lower bound, pick any $w_0 \in W$ and $g_0 \in G$.
+If $A \subseteq X$ is shattered by $F$ with witness labels $\ell_x^0 \ne \ell_x^1$, then $A \times \{w_0\}$ is shattered by $F \otimes G$ using labels $(\ell_x^0, g_0(w_0))$ and $(\ell_x^1, g_0(w_0))$, realized by $f \otimes g_0$.
+Thus $\Ndim(F \otimes G) \ge d$, and symmetrically $\Ndim(F \otimes G) \ge e$.
+\end{proof}
+
+\section{Exact product formula and finite factors}\label{sec:exact}
+
+We now prove Theorem~\ref{thm:exact}, Proposition~\ref{prop:anchorproduct}, and Corollary~\ref{cor:many}.
+The lower bound glues two optimal punctured-fiber witnesses into a cross avoiding the corner $(x_0, w_0)$, while the upper bound splits according to whether an active set exhausts the witness or leaves an anchor index outside it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+We establish the lower bound and the upper bound in turn.
+
+\medskip
+\noindent\emph{Step 1: Lower bound.}
+Corollary~\ref{cor:subadd} gives $\Ndim(F \otimes G) \ge \max\{d, e\}$.
+To prove $\Ndim(F \otimes G) \ge a(F) + a(G)$, choose $x_0 \in X$ and $y_0 \in \{f(x_0) : f \in F\}$ achieving $\Ndim(F_{x_0=y_0}^{-x_0}) = a(F)$, and choose $w_0 \in W$ and $z_0 \in \{g(w_0) : g \in G\}$ achieving $\Ndim(G_{w_0=z_0}^{-w_0}) = a(G)$.
+Let $A \subseteq X \setminus \{x_0\}$ be shattered by $F_{x_0=y_0}^{-x_0}$ with size $a(F)$ and witness labels $\ell_x^0 \ne \ell_x^1$, and let $B \subseteq W \setminus \{w_0\}$ be shattered by $G_{w_0=z_0}^{-w_0}$ with size $a(G)$ and witness labels $r_w^0 \ne r_w^1$.
+Form the cross-shaped subset
+\[
+S = (A \times \{w_0\}) \cup (\{x_0\} \times B) \subseteq X \times W.
+\]
+Because $x_0 \notin A$ and $w_0 \notin B$, the two arms $A \times \{w_0\}$ and $\{x_0\} \times B$ are disjoint, so $|S| = a(F) + a(G)$ (this holds equally if $A$ or $B$ is empty).
+Assign witness labels $(\ell_x^0, z_0)$ and $(\ell_x^1, z_0)$ at each $(x, w_0) \in A \times \{w_0\}$, and assign $(y_0, r_w^0)$ and $(y_0, r_w^1)$ at each $(x_0, w) \in \{x_0\} \times B$.
+Given any binary pattern on $S$, its restriction to $A \times \{w_0\}$ is realized by some $f \in F$ with $f(x_0) = y_0$, and its restriction to $\{x_0\} \times B$ is realized by some $g \in G$ with $g(w_0) = z_0$.
+Then $f \otimes g$ realizes the entire pattern on $S$, showing $\Ndim(F \otimes G) \ge a(F) + a(G)$.
+
+\medskip
+\noindent\emph{Step 2: Upper bound.}
+Let $S = \{(x_i, w_i) : 1 \le i \le m\}$ be any finite set shattered by $F \otimes G$, with active index sets $I_F$ and $I_G$.
+If $I_F = \{1,\dots,m\}$, then Lemma~\ref{lem:unique} yields $m = |I_F| \le d$.
+If $I_G = \{1,\dots,m\}$, then Lemma~\ref{lem:unique} yields $m = |I_G| \le e$.
+
+Otherwise, neither active set exhausts $\{1,\dots,m\}$, so there exist indices $j \notin I_F$ and $k \notin I_G$.
+Since $j \notin I_F$, the first witness label at index $j$ is constant: set $y_0 = \alpha_j^0 = \alpha_j^1$.
+By Lemma~\ref{lem:unique}, every $i \in I_F$ satisfies $x_i \ne x_j$, so $\{x_i : i \in I_F\} \subseteq X \setminus \{x_j\}$ consists of $|I_F|$ distinct points.
+For any binary pattern on $I_F$, extend it arbitrarily to $\{1,\dots,m\}$ and pick $(f, g) \in F \times G$ realizing the extended pattern on $S$.
+Then $f(x_j) = y_0$ and $f(x_i) = \alpha_i^{\varepsilon_i}$ for all $i \in I_F$, so the punctured fiber $F_{x_j=y_0}^{-x_j}$ shatters $\{x_i : i \in I_F\}$.
+Hence $|I_F| \le a(F)$.
+Applying the same argument at index $k \notin I_G$ gives $|I_G| \le a(G)$.
+Therefore
+\[
+m = |I_F \cup I_G| = |I_F| + |I_G| - |I_F \cap I_G| \le a(F) + a(G).
+\]
+Notice that indices in $I_F \cap I_G$ (simultaneous variation in both coordinates) only strengthen the inequality.
+Combining the three cases proves $\Ndim(F \otimes G) \le \max\{d, e, a(F) + a(G)\}$.
+\end{proof}
+
+For positive finite dimensions $d, e \ge 1$, setting the fiber deficit $\delta(H) = \Ndim(H) - a(H) \in \{0,1\}$ rewrites~\eqref{eq:exact} as
+\[
+\Ndim(F \otimes G) = \max\{d,\, e,\, d + e - \delta(F) - \delta(G)\}.
+\]
+When $d, e \ge 2$, the third entry is at least $\max\{d, e\}$, so $\Ndim(F \otimes G) = d + e - \delta(F) - \delta(G)$.
+For $d, e \ge 1$, exact additivity $\Ndim(F \otimes G) = d + e$ holds if and only if $a(F) = d$ and $a(G) = e$.
+When $d = 0$ or $e = 0$, Lemma~\ref{lem:anchor} gives $a(F) = 0$ or $a(G) = 0$, so Theorem~\ref{thm:exact} reduces to $\Ndim(F \otimes G) = \max\{d, e\}$.
+
+We next prove that the fiber parameter is strictly additive under products.
+
+\begin{proof}[Proof of Proposition~\ref{prop:anchorproduct}]
+Fix any $(x_0, w_0) \in X \times W$ and any realized label $(y_0, z_0) = (f_0(x_0), g_0(w_0))$ with $f_0 \in F$ and $g_0 \in G$.
+Before deleting $(x_0, w_0)$ from the domain, the corresponding unpunctured product fiber factors as
+\[
+(F \otimes G)_{(x_0,w_0)=(y_0,z_0)} = F_{x_0=y_0} \otimes G_{w_0=z_0},
+\]
+where $F_{x_0=y_0} = \{f \in F : f(x_0) = y_0\} \subseteq Y^X$ and $G_{w_0=z_0} = \{g \in G : g(w_0) = z_0\} \subseteq Z^W$ are nonempty classes on the original nonempty domains $X$ and $W$.
+Because a constant input cannot belong to a shattered set, deleting the anchor point leaves the Natarajan dimension unchanged:
+\[
+\Ndim(F_{x_0=y_0}) = \Ndim(F_{x_0=y_0}^{-x_0}) \le a(F),
+\qquad
+\Ndim(G_{w_0=z_0}) = \Ndim(G_{w_0=z_0}^{-w_0}) \le a(G),
+\]
+and likewise
+\[
+\Ndim\!\bigl((F \otimes G)_{(x_0,w_0)=(y_0,z_0)}^{-(x_0,w_0)}\bigr)
+= \Ndim(F_{x_0=y_0} \otimes G_{w_0=z_0}).
+\]
+Applying Corollary~\ref{cor:subadd} to $F_{x_0=y_0} \otimes G_{w_0=z_0}$ yields
+\[
+\Ndim\!\bigl((F \otimes G)_{(x_0,w_0)=(y_0,z_0)}^{-(x_0,w_0)}\bigr) \le a(F) + a(G).
+\]
+Taking the maximum over all $(x_0, w_0)$ and realized $(y_0, z_0)$ gives $a(F \otimes G) \le a(F) + a(G)$.
+
+For the reverse inequality, choose $(x_0, y_0)$ and $(w_0, z_0)$ attaining $a(F)$ and $a(G)$ as in Step~1 of the proof of Theorem~\ref{thm:exact}.
+The cross-shaped witness $S = (A \times \{w_0\}) \cup (\{x_0\} \times B)$ has cardinality $a(F) + a(G)$, does not contain $(x_0, w_0)$, and every realizing product function $f \otimes g$ constructed in Step~1 satisfies $(f \otimes g)(x_0, w_0) = (y_0, z_0)$.
+Therefore $S$ is shattered by $(F \otimes G)_{(x_0,w_0)=(y_0,z_0)}^{-(x_0,w_0)}$, proving $a(F \otimes G) \ge a(F) + a(G)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:many}]
+We induct on $r \ge 1$.
+For $r = 1$, Lemma~\ref{lem:anchor} gives $a(H_1) \le \Ndim(H_1)$, so $\max\{\Ndim(H_1), a(H_1)\} = \Ndim(H_1)$.
+For the inductive step from $r-1$ to $r$, write $P = \bigotimes_{i=1}^{r-1} H_i$.
+By the induction hypothesis,
+\[
+\Ndim(P) = \max\left\{\max_{1 \le i \le r-1} \Ndim(H_i),\ \sum_{i=1}^{r-1} a(H_i)\right\},
+\qquad
+a(P) = \sum_{i=1}^{r-1} a(H_i).
+\]
+Proposition~\ref{prop:anchorproduct} gives $a(P \otimes H_r) = a(P) + a(H_r) = \sum_{i=1}^r a(H_i)$.
+Theorem~\ref{thm:exact} gives
+\[
+\Ndim(P \otimes H_r)
+= \max\left\{\max_{1 \le i \le r-1} \Ndim(H_i),\ \sum_{i=1}^{r-1} a(H_i),\ \Ndim(H_r),\ \sum_{i=1}^r a(H_i)\right\}.
+\]
+Since $a(H_r) \ge 0$, the partial sum $\sum_{i=1}^{r-1} a(H_i)$ is dominated by $\sum_{i=1}^r a(H_i)$ and drops out of the maximum.
+Specializing to $H_1 = \dots = H_r = H$ yields $\Ndim(H^{\otimes r}) = \max\{d, r\,a(H)\}$.
+\end{proof}
+
+\section{Attainable spectrum and sharp binary realizations}\label{sec:spectrum}
+
+This section proves Theorem~\ref{thm:spectrum} by constructing explicit binary factor classes realizing every allowed dimension, and clarifies that $a(H) = \Ndim(H)$ does not require a globally constant input.
+
+For each integer $d \ge 1$, let $C_d = \{0,1\}^{[d]}$ be the class of all binary functions on $[d] = \{1,\dots,d\}$.
+Because $C_d$ realizes all $2^d$ binary patterns on $[d]$ and its domain has cardinality $d$, we have $\Ndim(C_d) = d$.
+Fixing the label at any coordinate $x \in [d]$ leaves all binary functions on the remaining $d - 1$ coordinates, so $a(C_d) = d - 1$.
+Next, let $C_d^+$ be the class on $[d] \cup \{*\}$ obtained by extending every function $f \in C_d$ with $f(*) = 0$.
+Because the constant input $*$ cannot belong to a shattered set, $\Ndim(C_d^+) = d$; on the other hand, fixing the label $0$ at $*$ leaves the full $d$-dimensional cube $C_d$ on $[d]$, so $a(C_d^+) = d$.
+For $d = 0$, let $C_0$ be the singleton class containing only the constant-$0$ function on a singleton domain $\{1\}$; then $\Ndim(C_0) = a(C_0) = 0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+By Lemma~\ref{lem:anchor}, $a(F) \in \{\max\{0, d-1\}, d\}$ and $a(G) \in \{\max\{0, e-1\}, e\}$.
+Substituting these bounds into Theorem~\ref{thm:exact} shows that every attainable product dimension lies between $\max\{d, e, d+e-2\}$ and $d+e$.
+
+For attainability, we check three cases.
+First, if $d, e \ge 2$, then $\max\{d, e, d+e-2\} = d+e-2$, and Theorem~\ref{thm:exact} gives
+\[
+\Ndim(C_d \otimes C_e) = d+e-2, \qquad
+\Ndim(C_d \otimes C_e^+) = d+e-1, \qquad
+\Ndim(C_d^+ \otimes C_e^+) = d+e.
+\]
+Second, if $\min\{d, e\} = 1$, then $\max\{d, e, d+e-2\} = \max\{d, e\} = d + e - 1$, so the interval consists of just two consecutive integers, $\max\{d, e\}$ and $d + e$.
+Using $(C_d, C_e)$ gives $\max\{d, e, (d-1)+(e-1)\} = \max\{d, e\}$, while $(C_d^+, C_e^+)$ gives $\max\{d, e, d+e\} = d+e$.
+Third, if $\min\{d, e\} = 0$, then $\max\{d, e, d+e-2\} = d+e = \max\{d, e\}$, which is attained by pairing $C_0$ with $C_{\max\{d,e\}}$ (or with $C_0$ if $d = e = 0$).
+All constructions use binary functions on finite domains.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_natarajan_spectrum_grid.pdf}
+\caption{Attainable product dimensions and their four positive-dimensional fiber regimes.
+Panel~A displays the exact spectra realized by all $64$ binary cube pairings from $C_d, C_d^+$ and $C_e, C_e^+$ for $d, e \in \{0,1,2,3\}$; Theorem~\ref{thm:spectrum} proves completeness for all finite $d, e$.
+Background shades distinguish spectra with one, two, or three attainable integers.
+Panel~B summarizes the four positive-dimensional regimes in Theorem~\ref{thm:exact} (when a marginal dimension is zero, its fiber parameter is zero).
+The outlined cell at $d = e = 2$ has spectrum $\{2, 3, 4\}$, showing that the lower bound $d + e - 2$ is sharp.}
+\label{fig:spectrum}
+\end{figure}
+
+Figures~\ref{fig:spectrum} and~\ref{fig:constructions} illustrate the attainable spectra for $d, e \in \{0,1,2,3\}$ and the explicit cross-shaped binary witnesses realizing $\{2,3,4\}$ at $d = e = 2$.
+In particular, $\Ndim(C_2 \otimes C_2) = 2$ rules out any universal lower bound of the form $d + e - 1$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_binary_realization_constructions.pdf}
+\caption{Explicit binary realizations of every value in the attainable spectrum.
+For $d = e = 2$, Panel~A shows the disjoint cross-shaped shattered witnesses in $C_2 \otimes C_2$, $C_2 \otimes C_2^+$, and $C_2^+ \otimes C_2^+$, with total sizes $2$, $3$, and $4$.
+Inputs marked $*$ are the added constant inputs; the hollow square is the excluded anchor $(x_0, w_0)$ with fixed label $(0,0)$, blue points vary in the first output coordinate, and teal points vary in the second.
+Panel~B records the exact parameters of all four cube extensions (the sum-minus-deficit expression applies for $d, e \ge 2$, while for $\min\{d,e\} \le 1$ the maximum with $d$ and $e$ is retained), compared with the Hanneke--Moran--Waknine interval~\cite{HMW2024,HMW2026}.}
+\label{fig:constructions}
+\end{figure}
+
+One might ask whether $a(H) = \Ndim(H)$ can occur only when $H$ possesses a globally constant input like $*$ in $C_d^+$.
+The following small example shows that this is not necessary.
+
+\begin{example}\label{ex:nonconstant}
+Let $X = \{1, 2\}$ and let $H = \{(0,0), (0,1), (1,0)\} \subseteq \{0,1\}^X$.
+Both coordinates take values $0$ and $1$ across $H$, so neither input is globally constant.
+Because $|H| = 3 < 4$, no subset of size $2$ is shattered, giving $\Ndim(H) = 1$.
+Fixing $h(1) = 0$ leaves both labels $\{0, 1\}$ at coordinate $2$, so $\Ndim(H_{1=0}^{-1}) = 1$ and hence $a(H) = 1 = \Ndim(H)$.
+\end{example}
+
+More generally, $a(H) = d$ holds whenever some single constraint $h(x_0) = y_0$ leaves a shattered set of size $d$ on $X \setminus \{x_0\}$; a globally constant input is merely the simplest mechanism producing such a fiber.
+
+\FloatBarrier
+
+\section{Finite computational checks}\label{sec:comp}
+
+As an independent empirical check alongside the proofs above, we evaluated $\Ndim(F \otimes G)$ and $a(F \otimes G)$ directly from Definition~\ref{def:ndim} on finite hypothesis tables in exact integer arithmetic, without invoking Theorem~\ref{thm:exact} or Proposition~\ref{prop:anchorproduct} inside the dimension evaluators.
+Two separate Python implementations were run: a recursive fiber-intersection evaluator (\texttt{explore.py}) and two literal subset-and-label-pair brute-force evaluators (\texttt{audit.py} and \texttt{independent\_audit.py}) that share no code with the first implementation.
+
+Table~\ref{tab:checks} summarizes the suites executed across binary, ternary, and quaternary label spaces, and Figure~\ref{fig:verification} displays the exact agreement across all checked pairs and multiclass triples.
+In every suite, all directly computed product dimensions and punctured-fiber parameters matched Theorem~\ref{thm:exact}, Proposition~\ref{prop:anchorproduct}, and Corollary~\ref{cor:many} with zero discrepancies.
+In particular, the exhaustive two-by-two ternary witness enumeration located $2{,}844$ realized shattered witnesses, including $2{,}016$ witnesses containing at least one point where both output coordinates vary simultaneously, confirming that the overlap term $|I_F \cap I_G|$ in Step~2 of Theorem~\ref{thm:exact} occurs abundantly in multiclass products.
+Counts in Table~\ref{tab:checks} record test invocations across suites (which overlap across isomorphism classes).
+These finite checks serve strictly as computational illustrations supplementing the universal proofs in Sections~\ref{sec:prelim}--\ref{sec:spectrum}.
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of exact finite-table evaluations comparing directly computed product dimensions and fiber parameters against Theorem~\ref{thm:exact}, Proposition~\ref{prop:anchorproduct}, and Corollary~\ref{cor:many}. A dash indicates a quantity not evaluated in that suite. Maximum absolute discrepancy is zero across all entries.}
+\label{tab:checks}
+\small
+\begin{tabular}{@{}p{0.53\linewidth}rrr@{}}
+\toprule
+Verification suite & Dim. checks & Fiber checks & Errors \\
+\midrule
+Exhaustive binary pairs ($|X|,|W| \le 2$ and $3 \times \{1,2\}$) & 4{,}914 & --- & 0 \\
+Exhaustive ternary $\times$ binary pairs ($|X|=2$) & 9{,}198 & --- & 0 \\
+Seeded random ternary pairs & 400 & --- & 0 \\
+Binary cube constructions ($d, e \in \{0,1,2,3\}$) & 64 & --- & 0 \\
+Complete small grid enumerations & 36 & --- & 0 \\
+Direct punctured product fibers & --- & 384 & 0 \\
+Three-factor products and tensor powers & 171 & 171 & 0 \\
+Literal brute-force binary recheck & 324 & 324 & 0 \\
+Independent multiclass pairs (ternary/quaternary + cubes) & 17{,}955 & 17{,}955 & 0 \\
+Independent multiclass three-factor suite & 100 & 100 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_fiber_additivity_and_kfold.pdf}
+\caption{Exact finite-table comparisons for the product and fiber formulas.
+Panel~A plots directly computed values of $\Ndim(F \otimes G)$ against $\max\{d, e, a(F)+a(G)\}$ across $14{,}512$ core pairs; Panel~B plots directly computed values of $a(F \otimes G)$ against $a(F)+a(G)$ across $17{,}955$ independent multiclass pairs (ternary and quaternary label spaces together with $64$ binary constructions).
+Point areas scale with $\log(\text{count}+1)$, and every point lies on the gray reference line of equality.
+Panel~C records the assertion counts for pairs, fibers, three-factor products, and tensor powers, with zero discrepancies throughout.}
+\label{fig:verification}
+\end{figure}
+
+\FloatBarrier
+
+\section{Boundary cases and open questions}\label{sec:open}
+
+We conclude by noting the exact boundary of the hypotheses in Theorems~\ref{thm:exact} and~\ref{thm:spectrum} and indicating natural extensions that remain open.
+
+\medskip
+\noindent\emph{Infinite Natarajan dimension.}
+If $\Ndim(F) = \infty$ while $W$ and $G$ are nonempty, fixing any $w_0 \in W$ and $g_0 \in G$ embeds every finite shattered set $A \subseteq X$ of $F$ as $A \times \{w_0\}$ in $F \otimes G$, so $\Ndim(F \otimes G) = \infty$.
+The symmetric argument holds when $\Ndim(G) = \infty$.
+Thus infinite-dimensional factors leave no ambiguity in the product dimension.
+
+\medskip
+\noindent\emph{Necessity of nonempty domains and nonempty classes.}
+Both nonemptiness assumptions are needed.
+If $X = \emptyset$ and $F$ consists of the unique empty function, then $X \times W = \emptyset$ and $\Ndim(F \otimes G) = 0$ regardless of $\Ndim(G)$.
+Similarly, if $F = \emptyset$, then $F \otimes G = \emptyset$.
+Under any convention assigning dimension $0$ to empty classes, pairing an empty class with a positive-dimensional factor violates the lower bound $\Ndim(F \otimes G) \ge \max\{d, e\}$.
+
+\medskip
+\noindent\emph{Open directions.}
+Open Question~6 of Hanneke, Moran, and Waknine~\cite{HMW2024} (and Open Question~7 of~\cite{HMW2026}) raises direct-sum and product problems for several other learning-theoretic quantities, including the graph dimension, the Daniely--Shalev-Shwartz dimension for infinite label spaces~\cite{BCDMY2022}, partial concept classes, and sample compression schemes.
+It remains open whether analogous one-point fiber parameters yield exact product formulas for the Daniely--Shalev-Shwartz dimension or for partial concept classes, where fixing a coordinate can restrict the domain of definition in ways that do not occur for total functions.
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the prior work of the human mathematicians cited in the references (in particular \cite{HMW2024,HMW2026,Natarajan1989}), distinguishing what was previously known in the literature (the two-sided bound~\eqref{eq:prior} and its cross-witness and projection methods) from the new contributions proved here (the exact one-point fiber identity, fiber additivity, and attainable spectrum). Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+All Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, \texttt{independent\_audit.py}), figure-generation code (\texttt{make\_figures.py}), verification outputs, and LaTeX source files are archived in the public repository \url{https://github.com/yspennstate/natarajan-dimension-products-one-point-fibers/tree/main} and in the companion Zenodo archive. No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{HMW2024,HMW2026,Natarajan1989}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled literature checks, proof drafting, counterexample searches, Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex sessions and a Google Gemini session performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation table auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and failed proofs, dead-end branches, and refuted lemmas were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (original journal PDFs and pinned arXiv versions), checking external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact finite-table integer enumeration across over 33{,}000 finite instances (for example, $d, e \le 3$ and domains of size $n \le 4$, exact integer arithmetic with tolerance $0$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as empirical illustrations, not as proofs. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used in the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$X, W$; $Y, Z$ & Nonempty input domains; arbitrary label spaces & Section~\ref{sec:intro} \\
+$F \subseteq Y^X$, $G \subseteq Z^W$ & Nonempty factor classes of total functions & Section~\ref{sec:intro} \\
+$F \otimes G$ & Product class $\{(x,w) \mapsto (f(x),g(w)) : f \in F,\, g \in G\}$ & Section~\ref{sec:intro} \\
+$\Ndim(H)$; $d, e$ & Natarajan dimension of $H$; marginals $\Ndim(F), \Ndim(G)$ & Section~\ref{sec:intro} \\
+$H_{x=y}^{-x}$ & Punctured one-point fiber $\{h|_{X\setminus\{x\}} : h \in H,\, h(x)=y\}$ & Section~\ref{sec:intro} \\
+$a(H)$ & One-point fiber parameter $\sup_{x,y} \Ndim(H_{x=y}^{-x})$ & Equation~\eqref{eq:anchor} \\
+$\delta(H)$ & Fiber deficit $\Ndim(H) - a(H) \in \{0,1\}$ for finite $d \ge 1$ & Section~\ref{sec:intro} \\
+$S$, $m$, $\ell_x^b$, $r_w^b$ & Shattered set of size $m$ and its two distinct witness labels ($b \in \{0,1\}$) & Section~\ref{sec:prelim} \\
+$(\alpha_i^b, \beta_i^b)$ & Witness label pairs for a product shattered set $S$ & Section~\ref{sec:prelim} \\
+$I_F, I_G$ & Active index sets of a product witness $S$ & Section~\ref{sec:prelim} \\
+$A, B$ & Sets shattered by punctured factor fibers in the cross witness & Section~\ref{sec:exact} \\
+$H_1, \dots, H_r$; $P$ & $r$ factor classes ($r \ge 1$) and partial product $\bigotimes_{i=1}^{r-1} H_i$ & Section~\ref{sec:exact} \\
+$C_d, C_d^+$, $C_0$ & Full binary cube on $[d]$, constant-input extension, and $0$-dim singleton & Section~\ref{sec:spectrum} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{BDCH1995}
+S. Ben-David, N. Cesa-Bianchi, D. Haussler, and P. M. Long,
+\emph{Characterizations of learnability for classes of {0,...,n}-valued functions},
+J. Comput. System Sci. 50 (1995), no. 1, 74--86.
+
+\bibitem{BCDMY2022}
+N. Brukhim, D. Carmon, I. Dinur, S. Moran, and A. Yehudayoff,
+\emph{A characterization of multiclass learnability},
+in: Proc. 63rd Annual IEEE Symposium on Foundations of Computer Science (FOCS 2022), 943--955, arXiv:2203.01550.
+
+\bibitem{HMW2024}
+S. Hanneke, S. Moran, and T. Waknine,
+\emph{Open problem: Direct sums in learning theory},
+in: Proc. 37th Conference on Learning Theory (COLT 2024), PMLR 247 (2024), 5325--5329.
+
+\bibitem{HMW2026}
+S. Hanneke, S. Moran, and T. Waknine,
+\emph{List sample compression and uniform convergence},
+arXiv:2403.10889v3, March 21, 2026.
+
+\bibitem{Natarajan1989}
+B. K. Natarajan,
+\emph{On learning sets and functions},
+Machine Learning 4 (1989), no. 1, 67--97.
+
+\bibitem{VC1971}
+V. N. Vapnik and A. Ya. Chervonenkis,
+\emph{On the uniform convergence of relative frequencies of events to their probabilities},
+Theory Probab. Appl. 16 (1971), no. 2, 264--280.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c, \url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9, \url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}

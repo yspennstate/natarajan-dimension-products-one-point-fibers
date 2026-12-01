@@ -1,0 +1,54 @@
+binary small and literal audit passed
+binary 3 vs small passed
+ternary exhaustive passed
+random ternary passed
+cube constructions passed
+anchored products and several factors passed
+{
+  "all_binary_domains_1_or_2_ordered_pairs_literal_audit": 324,
+  "all_binary_domain_3_against_domains_1_or_2": 4590,
+  "all_ternary_domain_2_against_binary_domains_1_or_2": 9198,
+  "seeded_ternary_random_pairs": 400,
+  "random_seed": 170769,
+  "anchored_product_direct_checks": 384,
+  "three_factor_direct_checks": 150,
+  "counterexamples": {
+    "sum_minus_one_lower_bound_false": {
+      "d": 2,
+      "e": 2,
+      "actual": 2
+    },
+    "additivity_false": {
+      "d": 1,
+      "e": 1,
+      "actual": 1
+    },
+    "dimensions_alone_do_not_determine_answer": [
+      2,
+      3,
+      4
+    ],
+    "variable_anchor_can_preserve_dimension": {
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "dimension": 1,
+      "anchored": 1
+    }
+  },
+  "empty_domain_nonempty_other_dimension_2_product_dimension": 0,
+  "cache": "CacheInfo(hits=160655, misses=18003, maxsize=150000, currsize=18003)",
+  "elapsed_seconds": 109.625,
+  "status": "all assertions passed"
+}

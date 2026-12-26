@@ -16,7 +16,7 @@ Defining the one-point punctured fiber parameter $a(H) = \sup_{x, y} d_{\mathrm{
 
 ## Repository contents
 
-- `main.tex`, `main.pdf` — manuscript source and compiled PDF.
+- `main.tex`, [`main.pdf`](main.pdf) — manuscript source and compiled PDF.
 - `figures/` — vector PDF figures (`fig1_natarajan_spectrum_grid.pdf`, `fig2_fiber_additivity_and_kfold.pdf`, `fig3_binary_realization_constructions.pdf`).
 - `scripts/` — exact-arithmetic Python verification scripts (`explore.py`, `audit.py`, `independent_audit.py`), figure script (`make_figures.py`), and saved execution outputs (`*.out`).
 - `SHA256SUMS`, `LICENSE` — integrity hashes and licenses (CC BY 4.0 for text/figures; MIT for scripts).
